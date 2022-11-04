@@ -34,6 +34,15 @@ Some Scala-notes on the class hierarchy that are difficult to represent in the M
 * `K <: Field` - `K` takes things that look like a field (as defined by the `Field` trait)
 * `ExplicitStream` in JavaPlex can probably be dropped, with instructions for a user to simply write their own instance of `Stream[FilteredSimplex[A,F]]` to take its place.
 
+Recall that:
+
+* A _ring_ is an algebraic structure that admits `+`, `-`, `*` (and has a `0` and a `1`)
+* A _field_ is a _ring_ that also admits `/` (except for the operation `x/0` which is still forbidden)
+* A _module_ is an abelian group (ie admits `+` and `-` and has a `0`) that also has a scalar multiplication wrt some specific ring.
+* A _vector space_ is a _module_ where the scalars form a field.
+
+We expect our coefficients `K` to come from a field (ring is not enough), and we will produce a _module_ as our persistence space (strictly speaking over the polynomial ring `K[t]`, or one of several almost equivalent formalisms in common use).
+
 # Persistence algorithm implementations
 
 ```mermaid
