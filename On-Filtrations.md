@@ -84,8 +84,23 @@ Arguably, these formulation tend to no longer really inherently be _filtration_ 
 
 # Representation in Data Structures
 
+To actually represent these filtration steps and use them in algorithms, a variety of approaches have been in use.
 
+## JPlex
 
+Maintain parallel arrays / streams: one with simplices, and one with filtration values. Each simplex carefully tracks it's _filtration index_ `findex` through all computations, so that at the end the corresponding filtration value can be looked up and substituted into the persistence barcode endpoint values.
+
+## JavaPlex
+
+Create a parallel `FiltrationConverter` instance that handles the conversion - this can either be lazy (computing the filtrationvalue on request) or maintain an array of filtration values. Standard choice uses the $\epsilon_0 + k\delta$ approach above.
+
+## Dionysus
+
+Each simplex has a field for carrying around arbitrary data, where the filtration value is deposited.
+
+## Ripser
+
+Recomputes on demand so as not to have to carry the data around any more than absolutely necessary.
 
 # References
 
