@@ -6,7 +6,7 @@ We will consistently use the following choices of type parameters:
 
 * `VertexT` is the type of the _vertices_ of a simplex. Typically `Int`, but does not need to be. Should be totally ordered.
 * `FiltrationT` is the type of the _filtration value_ of a filtered simplex. Typically `Double` or `Real`, but does not need to be. Should be totally ordered.
-* `FieldT` is the type of the _field coefficients_ of the chain modules. Typically some sort of finite field, or maybe `Double`. We may need to fiddle around with good (fast) implementations of finite field arithmetic here.
+* `CoefficientT` is the type of the _field coefficients_ of the chain modules. Typically some sort of finite field, or maybe `Double`. We may need to fiddle around with good (fast) implementations of finite field arithmetic here.
 
 
 # Core classes (for algebra and generation)
