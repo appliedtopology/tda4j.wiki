@@ -3,7 +3,7 @@ The Barcode Algebra component of the library implements a number of algebraic op
 ## Finitely Presented Persistence Module
 
 Suppose $G$ and $R$ are two **graded sets**. We can define the **free persistence modules** $FG$ and $FR$ as the persistence modules that have interval modules $[|g_i|,\infty)$ or $[|r_i|,\infty)$ for each of the elements in the corresponding basis sets.
-A linear map $FG \to FR$ determines a persistence module as the **cokernel**: it is the quotient $FG/im(FR)$.
+A linear map $FG \to FR$ determines a persistence module as the **cokernel**: it is the quotient $FG/img(FR)$.
 For a matrix representing such a linear map, if it is placed on column-reduced echelon form, that corresponds to a basis change for the **relations** so that in the new basis, each relation is paired with one specific generator and in the new basis the presentation map is diagonal.
 The resulting barcode, assuming that $r_i$ is paired with $g_i$, will consist of finite intervals $[|g_i|,|r_i|)$ for each such pair, and infinite intervals $[|g_j|,\infty)$ for any generator not covered by these relations.
 
@@ -91,7 +91,9 @@ Now that we have established $R_{coker f}$ and $G_{coker f}$ from the pivot rows
 In other words, we would like a map $FG_Y\to FG_{coker f}$ that represents the projection onto the quotient.
 
 
-
+To get this map, we need to send each basis element in $G_Y$ to its corresponding basis element in $FG_{coker f}$. 
+This would be accomplished by just sending these basis elements by identity maps to the corresponding generators.
+(TODO @nstucki where does inverting the submatrix come into this process? I don't understand. / @michiexile)
 
 
 ### Example
