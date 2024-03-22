@@ -11,6 +11,8 @@ The various barcode decomposition theorems (Carlsson-Zomorodian, Crawley-Boevey,
 While working over a field, we can thus WLOG assume that each presentation can be given as a projection matrix (0-1 matrix with at most one 1 per row and exactly one 1 per column; any relations that don't have any influence on the generators can safely be dropped).
 However, it may often be useful to track the column reduced echelon form even if it is "merely" triangular and not fully a projection matrix.
 We shall throughout call such a matrix **reduced**, and will get ample use of the operation of reducing a matrix.
+In a persistence setting, we can replace **later** occurring basis elements with linear combinations with older basis elements -- but we can not replace **earlier** basis elements using elements that don't yet exist.
+This requirement gives a direction for any column reduction moves.
 
 In the presence of an ambient module in which both generators and relations embed, there may well be a reason to track all these elements as they are represented in the ambient module. (for an example, think of the **chains** in a homology computation)
 These can all be understood as separate maps of free persistence modules and thus represented by separate matrices.
@@ -36,6 +38,14 @@ In this setting, we may think of such formal linear sums as being of type `Map[V
 Then, the matrices may be (sparsely) represented by lists or sequences of these maps -- or if we have keys of some type enumerating the columns as maps.
 So a matrix may show up either as a `List[Map[VectorT,CoefficientT]]` or as a `Map[VectorS, Map[VectorT,CoefficientT]]]`.
 We will try to give scala commentary in each section below as well.
+
+## Well Definedness of a Map of Persistence Modules
+
+For a map $\phi$ to produce a map of persistence modules, we require:
+
+* $|x_i| \geq |y_j|$ whenever $\phi_{i,j} \neq 0$. (anything that the bar $x_i$ hits has to already exist when $x_i$ comes into existence)
+* $|\xi_i| \geq |\eta_j|$ whenever $\phi_{i,j} \neq 0$ (assuming the presentation maps are essentially diagonal projection maps as described above -- what we really need is the condition that whenever the images of the $\xi_i$ and $\eta_j$ have a non-zero coefficient in any compositions of maps that sends them into $FG_Y$) -- (for as long as $y_j$ is alive, $x_i$ also has to be alive)
+
 
 ## Direct Sum
 
@@ -64,4 +74,18 @@ The cokernel of a function $f:X\to Y$ is the module $Y/img f$.
 
 Generators of $coker f$ will definitely include the generators of $Y$.
 Relations of $coker f$ will include the images coming in from $X$ through $\phi$.
-However, when $\phi$ maps a 
+
+However, when $\phi$ maps a basis element $x_i$ to a linear combination of basis elements in $FG_Y$, it may very well happen that some of those basis elements $y_j$ vanish before $x_i$ does.
+At that point, $x_i$ becomes a linear combination only of the remaining basis elements that the map hits.
+When that happens, it may be that whatever relation was eliminating something in $Y$ in the cokernel stops eliminating that thing.
+(TODO: I'm not sure this explanation makes sense entirely)
+So one such relation could go on to kill off multiple bars in the cokernel.
+
+Translating into operations on free modules, we get that the cokernel has generators $G_Y$, but relations include both $R_Y$ and $G_X$.
+We start out with a map $i_Y\oplus\phi: R_Y\oplus G_X\to G_Y$, given as a matrix by $`\begin{psmallmatrix}i_Y & \phi\end{psmallmatrix}`$, but this matrix might no longer be reduced.
+There might be linear dependencies between relations in $Y$ and generator images in $X$.
+So in order to establish the actual new persistence module, we would need to reduce the matrix $`\begin{psmallmatrix}i_Y & \phi\end{psmallmatrix}`$. 
+In the reduced shape, the pivot elements (non-zero entries that are the latest non-zero row in their respective column, and such that no entry in a later occuring column is non-zero after the reduction) give us a pairing of birth times (from the elements in $G_Y$) and death times (from either $R_Y$ or $G_X$ depending on where the pivot is).
+
+Now that we have established $R_{coker f}$ and $G_{coker f}$ from the pivot rows and pivot columns of this reduced matrix, and can take the corresponding submatrix as the presentation map for $coker f$, we would very often also like to  have access to a concrete map of modules $Y \to coker f$.
+In other words, we would like a map $FG_Y\to FG_{coker f}$ that represents the projection onto the quotient.
