@@ -89,3 +89,43 @@ In the reduced shape, the pivot elements (non-zero entries that are the latest n
 
 Now that we have established $R_{coker f}$ and $G_{coker f}$ from the pivot rows and pivot columns of this reduced matrix, and can take the corresponding submatrix as the presentation map for $coker f$, we would very often also like to  have access to a concrete map of modules $Y \to coker f$.
 In other words, we would like a map $FG_Y\to FG_{coker f}$ that represents the projection onto the quotient.
+
+
+
+
+
+### Example
+
+For an example, consider the persistence modules $`[1,3) \overset{(1 \lambda)}\to [1,2)\oplus[0,3)`$.
+
+We have the generators in degrees $|x|=1, |y_1|=1, |y_2|=0$ and relations in degrees $|\xi|=3, |\eta_1|=2, |\eta_2|=3$.
+Presentation matrices are $(1)$ and $`\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}`$. Our function is represented by the matrix $(1 \lambda)$.
+
+The cokernel has generators $y_1, y_2$, and has relations $\eta_1, \eta_2, x$.
+To get the right result when reducing the presentation matrix, we should ensure that both generators and relations are sorted in degree order: generators are $y_2, y_1$ and relations are $x, \eta_1, \eta_2$.
+This makes the presentation matrix and its reduction (where as we recall, we are clearing out the youngest entries first):
+
+```math
+\begin{pmatrix}
+\lambda & 0 & 1 \\
+1 & 1 & 0
+\end{pmatrix}
+\Rightarrow
+\begin{pmatrix}
+\lambda & -\lambda & 1 \\
+1 & 0 & 0
+\end{pmatrix}
+\Rightarrow
+\begin{pmatrix}
+\lambda & 1 & 0 \\
+1 & 0 & 0
+\end{pmatrix}
+```
+
+If we track our operations here, we have a new basis for the relations given by $x$, $\eta_1$, $\eta_2-(1/\lambda)x+(1/\lambda)\eta_1$.
+
+So for the cokernel, we retain the generating set as is, and have a 2-element relations set in the same degrees as the first two elements of the initial relations set: our cokernel relations are in degrees $|\gamma_1| = |x| = 1$ and $|\gamma_2| = |\eta_1| = 2$.
+We drop the relation in degree $|\eta_2|=3$ since it is reduced to a linear combination of the other two relations.
+
+Now, having cleared everything out in the oldest coefficients at each step, we pair each relationship with the youngest generator in its support that is not already paired with a younger relation.
+This yields the pairings $\gamma_1\sim y_1$ which produces a barcode $[1,1)$ and $\gamma_2\sim y_2$ which produces a barcode $[0,2)$.
