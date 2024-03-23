@@ -135,5 +135,5 @@ This yields the pairings $\gamma_1\sim y_1$ which produces a barcode $[1,1)$ and
 To understand the map from $Y$ to $coker f$, we must figure out how the basis elements $y_1, y_2$ in $G_Y$ are mapped.
 But we expect to have done a basis change on $FG_{coker f}$, setting the new basis to be the columns of the reduced presentation matrix $`\begin{psmallmatrix}\lambda&1 \\ 1&0\end{psmallmatrix}`$.
 We may invert this matrix to get the projection matrix $`\begin{psmallmatrix}0&1\\1&-\lambda\end{psmallmatrix}`$.
-But since we drop the first basis element (because its bar vanished), we are left with the bottom row $(1 -\lambda)$.
-Returning back to the order of generators that the problem started with, this makes the projection map onto the cokernel into the one represented by the matrix $(-\lambda 1)$.
+But since we drop the first basis element (because its bar vanished), we are left with the bottom row $`\begin{psmallmatrix}1&-\lambda\end{psmallmatrix}`$.
+Returning back to the order of generators that the problem started with, this makes the projection map onto the cokernel into the one represented by the matrix $`\begin{psmallmatrix}-\lambda&1\end{psmallmatrix}`$.
