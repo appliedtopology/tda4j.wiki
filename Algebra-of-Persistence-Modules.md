@@ -93,8 +93,8 @@ In other words, we would like a map $FG_Y\to FG_{coker f}$ that represents the p
 
 To get this map, we need to send each basis element in $G_Y$ to its corresponding basis element in $FG_{coker f}$. 
 This would be accomplished by just sending these basis elements by identity maps to the corresponding generators.
-(TODO @nstucki where does inverting the submatrix come into this process? I don't understand. / @michiexile)
-
+However, if we (as we likely do) want to have the presentation matrix be a partial diagonal, we will need to make a basis change in $FG_{coker f}$, from the basis given by elements in $G_Y$ to a basis given by the columns in the reduced presentation matrix of the cokernel.
+For an arbitrary vector in $FG_{coker f}$ we can find its actual image in the cokernel by using the inverse matrix of this presentation matrix and multiplying by that.
 
 ### Example
 
@@ -131,3 +131,9 @@ We drop the relation in degree $|\eta_2|=3$ since it is reduced to a linear comb
 
 Now, having cleared everything out in the oldest coefficients at each step, we pair each relationship with the youngest generator in its support that is not already paired with a younger relation.
 This yields the pairings $\gamma_1\sim y_1$ which produces a barcode $[1,1)$ and $\gamma_2\sim y_2$ which produces a barcode $[0,2)$.
+
+To understand the map from $Y$ to $coker f$, we must figure out how the basis elements $y_1, y_2$ in $G_Y$ are mapped.
+But we expect to have done a basis change on $FG_{coker f}$, setting the new basis to be the columns of the reduced presentation matrix $`\begin{psmallmatrix}\lambda&1 \\ 1&0\end{psmallmatrix}`$.
+We may invert this matrix to get the projection matrix $`\begin{psmallmatrix}0&1\\1&-\lambda\end{psmallmatrix}`$.
+But since we drop the first basis element (because its bar vanished), we are left with the bottom row $(1 -\lambda)$.
+Returning back to the order of generators that the problem started with, this makes the projection map onto the cokernel into the one represented by the matrix $(-\lambda 1)$.
