@@ -137,3 +137,43 @@ But we expect to have done a basis change on $FG_{coker f}$, setting the new bas
 We may invert this matrix to get the projection matrix $`\begin{psmallmatrix}0&1\\1&-\lambda\end{psmallmatrix}`$.
 But since we drop the first basis element (because its bar vanished), we are left with the bottom row $`\begin{psmallmatrix}1&-\lambda\end{psmallmatrix}`$.
 Returning back to the order of generators that the problem started with, this makes the projection map onto the cokernel into the one represented by the matrix $`\begin{psmallmatrix}-\lambda&1\end{psmallmatrix}`$.
+
+
+## Kernel
+
+There are two approaches to computing the kernel of a map. Either we can first figure out how to compute kernels of maps between free modules, and then set up the computation of the relations for the kernel module as a second such kernel computation. This is the approach in [Skraba - Vejdemo-Johansson] on arXiv.
+
+Alternatively, the kernel dualizes to the cokernel.
+So we can move to the dual, compute a cokernel there, and translate everything back again.
+
+Moving to the dual means:
+1. Either replacing each barcode endpoint $t$ by $-t$, or replacing the total order of the filtration with its opposite order.
+Note that in Scala, the opposite order can be quite efficiently accessed by using the way we are using the implicit objects programming techniques to handle orderings to begin with.
+We make both the `kernel` and `cokernel` methods expect an implicit ordering by adding `(using ord: Ordering[FiltrationT])` to their call signatures. (this is done implicitly if you declare the `FiltrationT` type variable as `FiltrationT : Ordering`)
+Then we can call `cokernel` from `kernel` and give an explicit ordering.
+2. Replacing the matrix representing $\phi$ with its transpose.
+
+Hence, our Scala code for the kernel reduces down to:
+```scala 3
+  def kernel(
+    source: List[PersistenceBar[FiltrationT, AnnotationT]],
+    target: List[PersistenceBar[FiltrationT, AnnotationT]],
+    matrix: RealMatrix
+  )(using
+    ord: Ordering[FiltrationT]
+  ): List[PersistenceBar[FiltrationT, AnnotationT]] = {
+    val dualSource: List[PersistenceBar[FiltrationT, AnnotationT]] =
+      target.map(pb => PersistenceBar(pb.dim, pb.upper, pb.lower))
+    val dualTarget: List[PersistenceBar[FiltrationT, AnnotationT]] =
+      source.map(pb => PersistenceBar(pb.dim, pb.upper, pb.lower))
+    val cokernelIntervals =
+      cokernel(dualSource, dualTarget, matrix.transpose())(using
+        ord = ord.reverse
+      )
+    cokernelIntervals.map(pb => PersistenceBar(pb.dim, pb.upper, pb.lower))
+  }
+```
+
+Notice that most of the work done here is in flipping the positions of lower and upper bounds on the persistence bar data type.
+
+Since the transpose of an inverse is the inverse of the transpose, we can take the transpose of the inverse reduced presentation map to recover the injection map from the kernel into its ambient module.
