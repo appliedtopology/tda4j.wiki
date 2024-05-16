@@ -9,7 +9,7 @@ These are some notes towards using Algebraic Effects as a design paradigm for th
 
 The effect choice we will work with is the choice of field for the computation. Picking a different field changes the results of a computation with chains and cellular complexes -- but does not necessarily change the computation itself (especially for the simplicial boundary operator, which is **fully** describeable using only the `Fractional[T]` interface without any numeric primitive values.
 
-# A Code Example
+# A Code Example
 
 Building off of the [Direct-style Effects Explained](https://www.inner-product.com/posts/direct-style-effects/) blog post, here is one example of how this design could work out:
 
