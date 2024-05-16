@@ -1,6 +1,6 @@
 These are some notes towards using Algebraic Effects as a design paradigm for the TDA4j algebra interfaces.
 
-## References on Algebraic Effects
+# References on Algebraic Effects
 
 * [Direct-style Effects Explained](https://www.inner-product.com/posts/direct-style-effects/)
 * [Direct Style Effect Systems - The Print[A] Example - A Comprehension Aid](https://fpilluminated.com/deck/217)
