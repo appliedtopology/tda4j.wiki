@@ -37,7 +37,8 @@ object FrComp {
   inline def apply[A](inline body : CoefficientIsFractional ?=> A): FractionalComputable[A] = body
 }
 ```
-## Library or User Code
+
+## Library or User Code
 
 ### Produce a few Effect Handlers
 
@@ -55,7 +56,7 @@ object Fp3IsFractional extends CoefficientIsFractional {
 }
 ```
 
-## User Code
+## User Code
 
 ### Produce a (lazy) computable value
 
